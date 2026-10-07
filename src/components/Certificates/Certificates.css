@@ -1,0 +1,78 @@
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.filter-pills button {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border-strong);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.filter-pills button:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+.filter-pills button.is-active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
+}
+@media (max-width: 768px) {
+  /* ponytail: pil lebar natural, baris di-center — muat 3+2 rapi tanpa tindihan */
+  .filter-pills {
+    justify-content: center;
+  }
+  .filter-pills button {
+    flex: none;
+    padding: 0 20px;
+    white-space: nowrap;
+  }
+}
+.cert-list {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}.cert-list li {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  padding: 24px 0;
+  border-top: 1px solid var(--color-border);
+}
+.cert-year {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+.cert-list h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.cert-list p {
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+.cert-list a {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+@media (max-width: 768px) {
+  .cert-list li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

@@ -1,0 +1,53 @@
+.contact-section {
+  background: var(--color-accent);
+  color: #fff;
+}
+.contact-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+.contact-inner h2 {
+  font-size: clamp(32px, 5vw, 56px);
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+.contact-inner p {
+  opacity: 0.9;
+  max-width: 55ch;
+}
+.contact-actions {
+  margin: 32px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.contact-actions .btn-primary {
+  background: #fff;
+  color: var(--color-accent-secondary, #132eb9);
+}
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  color: #fff;
+  transition: transform 200ms, background 200ms;
+}
+.btn-wa:active {
+  transform: translateY(1px);
+}
+.btn-wa:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+@media (max-width: 768px) {
+  .contact-inner {
+    padding: 48px 20px;
+  }
+}

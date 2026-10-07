@@ -1,0 +1,109 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  /* ponytail: solid bg, no backdrop-blur — blur selebar layar repaint tiap frame scroll dan bikin patah-patah */
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+}
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 64px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.navbar-brand {
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  margin-right: auto;
+}
+.navbar-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.navbar-links a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: 15px;
+}
+.navbar-links a:hover {
+  color: var(--color-accent);
+}
+.navbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lang-switch button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 4px;
+  min-height: 44px;
+}
+.lang-switch .is-active {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+.icon-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+/* toggle tema polos tanpa kartu */
+.theme-btn {
+  border-color: transparent;
+  min-width: 44px;
+}
+.theme-btn:hover {
+  border-color: transparent;
+}
+.navbar-burger {
+  display: none;
+}
+.navbar-mobile {
+  border-top: 1px solid var(--color-border);
+  padding: 8px 24px 16px;
+}
+.navbar-mobile ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.navbar-mobile a {
+  display: block;
+  padding: 12px 0;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+@media (max-width: 768px) {
+  .navbar-links {
+    display: none;
+  }
+  .navbar-burger {
+    display: inline-flex;
+  }
+}

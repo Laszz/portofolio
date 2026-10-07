@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-background: #fffefa;
+  --color-surface: #fff8d4;
+  --color-surface-muted: #f7f5ea;
+  --color-text-primary: #17191f;
+  --color-text-secondary: #50545e;
+  --color-text-muted: #6b707a;
+  --color-border: #e3e1d8;
+  --color-border-strong: #c9c7be;
+  --color-accent: #132eb9;
+  --color-accent-hover: #10279c;
+  --color-accent-secondary: #799cf0;
+  --color-accent-soft: #e9eeff;
+  --color-focus: #132eb9;
+  --color-success: #18794e;
+  --color-warning: #9a6700;
+  --color-error: #b42318;
+}
+
+.dark {
+  --color-background: #10162a;
+  --color-surface: #17213a;
+  --color-surface-muted: #1d2945;
+  --color-text-primary: #fffefa;
+  --color-text-secondary: #d4d8e2;
+  --color-text-muted: #aab1c0;
+  --color-border: #34405c;
+  --color-border-strong: #4a5877;
+  --color-accent: #799cf0;
+  --color-accent-hover: #94aef5;
+  --color-accent-secondary: #132eb9;
+  --color-accent-soft: #24355f;
+  --color-focus: #94aef5;
+  --color-success: #63d49a;
+  --color-warning: #f2c14e;
+  --color-error: #ff7b72;
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-secondary: var(--color-accent-secondary);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-focus: var(--color-focus);
+  --font-sans: "Poppins", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-accent);
+  color: #fff;
+  padding: 8px 16px;
+}
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+}
+
+/* durasi crossfade ganti tema (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 350ms;
+  animation-timing-function: ease;
+}
+
+/* pembatas sticky hero (opsi A): tanpa wrapper ini hero nempel sepanjang <main> */
+.intro-stack {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
