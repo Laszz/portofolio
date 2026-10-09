@@ -64,7 +64,7 @@ export const certificates = [
   },
   {
     id: 'cert-11',
-    year: '2025',
+    year: '2024',
     title: 'Magang Dan Studi Independen Bersertifikat',
     issuer: 'Kampus Merdeka',
     url: 'https://drive.google.com/file/d/1t38CaHuU-B26zQ0hd8xYtMmRDbaDI7lv/view?usp=sharing',
