@@ -26,16 +26,23 @@ export function ThemeProvider({ children }) {
     }
   }, [theme])
 
-  // ponytail: ganti tema crossfade via View Transitions; fallback instan
+  // ponytail: ganti tema crossfade via View Transitions; fallback instan.
+  // Kelas theme-switching mematikan transition warna selama swap (anti-smear).
   const toggle = () => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const root = document.documentElement
+    const apply = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
+    const restore = () =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => root.classList.remove('theme-switching')),
+      )
+    root.classList.add('theme-switching')
     if (!reduce && typeof document.startViewTransition === 'function') {
-      document.startViewTransition(() => {
-        setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
-      })
+      document.startViewTransition(apply)
     } else {
-      setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
+      apply()
     }
+    restore()
   }
 
   return (
