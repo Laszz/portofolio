@@ -1,3 +1,7 @@
+#certificates {
+  padding-top: 32px;
+}
+
 .filter-pills {
   display: flex;
   flex-wrap: wrap;
@@ -29,7 +33,12 @@
 }
 @media (max-width: 768px) {
   /* ponytail: pil lebar natural, baris di-center — muat 3+2 rapi tanpa tindihan */
-  .filter-pills {
+#certificates {
+  padding-top: 32px;
+}
+
+.filter-pills {
+
     justify-content: center;
   }
   .filter-pills button {
