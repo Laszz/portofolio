@@ -16,14 +16,6 @@ import { ThemeProvider } from './context/ThemeContext.jsx'
 import useSmoothAnchors from './hooks/useSmoothAnchors.js'
 import useSectionReveals from './hooks/useSectionReveals.js'
 
-const personSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Naufal N',
-  jobTitle: 'Fullstack Developer',
-  knowsAbout: ['React', 'JavaScript', 'Laravel', 'Tailwind CSS'],
-}
-
 // ponytail: teks ID vs EN beda panjang -> tinggi halaman berubah -> posisi
 // trigger GSAP basi -> scrub mental (geter). Refresh tiap bahasa selesai ganti.
 function ScrollRefresh() {
@@ -45,7 +37,6 @@ function Shell() {
     <>
       <ScrollRefresh />
       <a href="#main" className="skip-link">Lewati ke konten</a>
-      <script type="application/ld+json">{JSON.stringify(personSchema)}</script>
         <Navbar />
         <main id="main">
           {/* pembatas sticky hero: hero hanya nempel selama wrapper ini terlihat */}
