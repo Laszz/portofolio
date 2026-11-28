@@ -1,4 +1,6 @@
 .skills-section {
+  padding-top: 32px;
+  padding-bottom: 32px;
   background: var(--color-background);
   border-block: 1px solid var(--color-border);
   max-width: none;
