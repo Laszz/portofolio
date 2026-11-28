@@ -10,7 +10,7 @@
 }
 .work-item {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 32px;
   align-items: center;
   padding-bottom: 48px;
@@ -79,6 +79,11 @@
   object-fit: cover;
   object-position: center top;
   display: block;
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+}
+.dark .work-visual img {
+  outline-color: oklch(1 0 0 / 0.1);
 }
 /* ponytail: transisi pan cuma di device ber-mouse — di touch, scrub GSAP
    yang menggerakkan; transisi CSS malah bikin lag nyeret */
@@ -94,7 +99,7 @@
 @media (max-width: 768px) {
   /* ponytail: 2 kolom berdampingan seperti desktop, urutan selang-seling ikut */
   .work-item {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 16px;
   }
   .work-item h3 {
