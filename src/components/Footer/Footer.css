@@ -33,7 +33,9 @@
   border-radius: 8px;
   color: var(--color-text-secondary);
 }
-.footer-social a:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+@media (hover: hover) {
+  .footer-social a:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
 }
