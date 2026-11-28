@@ -3,14 +3,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --color-background: #fffefa;
-  --color-surface: #fff8d4;
-  --color-surface-muted: #f7f5ea;
+  --color-background: #f7f5ee;
+  --color-surface: #fffefa;
+  --color-surface-muted: #fff1bf;
   --color-text-primary: #17191f;
-  --color-text-secondary: #50545e;
-  --color-text-muted: #6b707a;
-  --color-border: #e3e1d8;
-  --color-border-strong: #c9c7be;
+  --color-text-secondary: #404651;
+  --color-text-muted: #5f6570;
+  --color-border: #d8d7d0;
+  --color-border-strong: #b8b8b1;
   --color-accent: #132eb9;
   --color-accent-hover: #10279c;
   --color-accent-secondary: #799cf0;
@@ -59,6 +59,8 @@
 
 html {
   scroll-behavior: auto;
+  /* tinggi navbar sticky — target anchor/fokus tidak nyangkut di bawahnya */
+  scroll-padding-block-start: 64px;
 }
 
 body {
@@ -81,9 +83,24 @@ body {
   outline-offset: 2px;
 }
 
+/* kontrol yang punya pressed state sendiri: matikan flash abu-abu bawaan touch */
+button,
+.btn-primary,
+.btn-secondary,
+.btn-wa {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ganti tema: matikan semua transition biar warna nggak smear di crossfade */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
 .skip-link {
   position: absolute;
-  left: -9999px;
+  inset-inline-start: -9999px;
   top: 0;
   z-index: 100;
   background: var(--color-accent);
@@ -91,7 +108,7 @@ body {
   padding: 8px 16px;
 }
 .skip-link:focus {
-  left: 8px;
+  inset-inline-start: 8px;
   top: 8px;
 }
 
