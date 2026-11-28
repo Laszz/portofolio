@@ -15,9 +15,11 @@
   font-size: 14px;
   cursor: pointer;
 }
-.filter-pills button:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+@media (hover: hover) {
+  .filter-pills button:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
 }
 .filter-pills button.is-active {
   background: var(--color-accent);
@@ -44,7 +46,7 @@
   gap: 0;
 }.cert-list li {
   display: grid;
-  grid-template-columns: 160px 1fr;
+  grid-template-columns: 160px minmax(0, 1fr);
   gap: 24px;
   padding: 24px 0;
   border-top: 1px solid var(--color-border);

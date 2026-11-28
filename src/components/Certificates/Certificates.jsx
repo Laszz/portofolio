@@ -13,7 +13,7 @@ export default function Certificates() {
   const [year, setYear] = useState('all')
   // ponytail: urut terlama -> terbaru; stabil (setahun ikut urutan data).
   // Sort di render biar nambah data baru nggak perlu mikir urutan file.
-  const ordered = [...certificates].sort((a, b) => a.year.localeCompare(b.year))
+  const ordered = certificates.toSorted((a, b) => a.year.localeCompare(b.year))
   const years = ['all', ...new Set(ordered.map((c) => c.year))]
   const shown = year === 'all' ? ordered : ordered.filter((c) => c.year === year)
 
