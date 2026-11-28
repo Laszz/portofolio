@@ -64,9 +64,16 @@ function Shell() {
   )
 }
 
+// ponytail: di bawah prefers-reduced-motion, Lenis tidak menghaluskan wheel
+// (native scroll); tanpa guard ini motion tetap jalan padahal diminta berhenti.
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+
 export default function App() {
   return (
-    <ReactLenis root options={{ autoRaf: true, duration: 1.2 }}>
+    <ReactLenis
+      root
+      options={reduceMotion ? { autoRaf: true, smoothWheel: false } : { autoRaf: true, duration: 1.2 }}
+    >
       <ThemeProvider>
         <LanguageProvider>
           <Shell />
