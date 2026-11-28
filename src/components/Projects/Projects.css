@@ -1,6 +1,10 @@
 .work-section {
   border-top: 1px solid var(--color-border);
 }
+
+#work {
+  padding-bottom: 32px;
+}
 .work-section h2 {
   margin-bottom: 40px;
 }
