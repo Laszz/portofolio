@@ -15,7 +15,8 @@ export default function useSmoothAnchors() {
       const el = document.querySelector(a.getAttribute('href'))
       if (!el) return
       e.preventDefault()
-      if (lenis) lenis.scrollTo(el, { offset: -64 })
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (lenis) lenis.scrollTo(el, { offset: -64, immediate: reduce })
       else el.scrollIntoView()
       el.setAttribute('tabindex', '-1')
       el.focus({ preventScroll: true })
