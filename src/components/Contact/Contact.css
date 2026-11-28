@@ -1,5 +1,10 @@
 .contact-section {
-  background: var(--color-accent);
+  background: var(--color-accent-secondary);
+  color: var(--color-text-primary);
+}
+/* ponytail: dark mode butuh royal blue supaya teks putih tetap kontras. */
+.dark .contact-section {
+  background: var(--color-accent-secondary);
   color: #fff;
 }
 .contact-inner {
@@ -24,7 +29,11 @@
 }
 .contact-actions .btn-primary {
   background: #fff;
-  color: var(--color-accent-secondary, #132eb9);
+  /* light: accent = royal di atas putih; dark: secondary = royal di atas putih */
+  color: var(--color-accent);
+}
+.dark .contact-actions .btn-primary {
+  color: var(--color-accent-secondary);
 }
 .btn-wa {
   display: inline-flex;
@@ -36,15 +45,17 @@
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
-  border: 1px solid rgb(255 255 255 / 0.5);
-  color: #fff;
-  transition: transform 200ms, background 200ms;
+  border: 1px solid currentColor;
+  color: var(--color-text-primary);
+  transition: transform 150ms ease-out, background-color 150ms ease-out;
 }
 .btn-wa:active {
-  transform: translateY(1px);
+  transform: scale(0.96);
 }
-.btn-wa:hover {
-  background: rgb(255 255 255 / 0.15);
+@media (hover: hover) {
+  .btn-wa:hover {
+    background: rgb(255 255 255 / 0.15);
+  }
 }
 @media (max-width: 768px) {
   .contact-inner {
