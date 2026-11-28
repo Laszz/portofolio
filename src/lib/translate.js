@@ -41,7 +41,7 @@ async function fetchGoogleBatch(texts) {
   const url =
     'https://translate.googleapis.com/translate_a/single?client=gtx&sl=id&tl=en&dt=t&q=' +
     encodeURIComponent(texts.join('\n'))
-  const res = await fetch(url)
+  const res = await fetch(url, { signal: AbortSignal.timeout(8000) })
   if (!res.ok) throw new Error('google ' + res.status)
   const parts = googleParse(await res.json()).split('\n')
   if (parts.length !== texts.length) throw new Error('split mismatch')
@@ -51,7 +51,7 @@ async function fetchGoogleBatch(texts) {
 async function fetchMyMemory(text) {
   const url =
     'https://api.mymemory.translated.net/get?langpair=id|en&q=' + encodeURIComponent(text)
-  const res = await fetch(url)
+  const res = await fetch(url, { signal: AbortSignal.timeout(8000) })
   if (!res.ok) throw new Error('mymemory ' + res.status)
   const data = await res.json()
   const out = data?.responseData?.translatedText?.trim()
