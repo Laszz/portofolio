@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://laszz.vercel.app/sitemap.xml
