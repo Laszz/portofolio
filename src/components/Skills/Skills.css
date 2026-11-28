@@ -1,5 +1,5 @@
 .skills-section {
-  background: var(--color-surface);
+  background: var(--color-background);
   border-block: 1px solid var(--color-border);
   max-width: none;
 }
@@ -43,19 +43,21 @@
   border-radius: 12px;
   background: var(--color-background);
   color: var(--color-text-secondary);
-  transition: transform 200ms ease, border-color 200ms ease;
-}
-.skill-tiles li:hover {
-  border-color: var(--color-accent);
-  transform: translateY(-4px);
+  transition: transform 150ms ease-out, border-color 150ms ease-out;
 }
 .skill-tiles li > svg,
 .skill-tiles li > .skill-svg {
-  transition: transform 200ms ease;
+  transition: transform 150ms ease-out;
 }
-.skill-tiles li:hover > svg,
-.skill-tiles li:hover > .skill-svg {
-  transform: scale(1.15);
+@media (hover: hover) {
+  .skill-tiles li:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-4px);
+  }
+  .skill-tiles li:hover > svg,
+  .skill-tiles li:hover > .skill-svg {
+    transform: scale(1.15);
+  }
 }
 .skill-tiles span {
   font-size: 13px;
